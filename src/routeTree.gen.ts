@@ -9,38 +9,250 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppSettingsRouteImport } from './routes/app.settings'
+import { Route as AppQuizRouteImport } from './routes/app.quiz'
+import { Route as AppProfileRouteImport } from './routes/app.profile'
+import { Route as AppPomodoroRouteImport } from './routes/app.pomodoro'
+import { Route as AppNotesRouteImport } from './routes/app.notes'
+import { Route as AppLeaderboardRouteImport } from './routes/app.leaderboard'
+import { Route as AppFlashcardsRouteImport } from './routes/app.flashcards'
+import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
+import { Route as AppCoursesRouteImport } from './routes/app.courses'
+import { Route as AppCommunityRouteImport } from './routes/app.community'
+import { Route as AppCalendarRouteImport } from './routes/app.calendar'
+import { Route as AppAssignmentsRouteImport } from './routes/app.assignments'
+import { Route as AppAiTutorRouteImport } from './routes/app.ai-tutor'
+import { Route as AppCoursesIdRouteImport } from './routes/app.courses.$id'
 
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppQuizRoute = AppQuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPomodoroRoute = AppPomodoroRouteImport.update({
+  id: '/pomodoro',
+  path: '/pomodoro',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNotesRoute = AppNotesRouteImport.update({
+  id: '/notes',
+  path: '/notes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLeaderboardRoute = AppLeaderboardRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFlashcardsRoute = AppFlashcardsRouteImport.update({
+  id: '/flashcards',
+  path: '/flashcards',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCoursesRoute = AppCoursesRouteImport.update({
+  id: '/courses',
+  path: '/courses',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCommunityRoute = AppCommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCalendarRoute = AppCalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAssignmentsRoute = AppAssignmentsRouteImport.update({
+  id: '/assignments',
+  path: '/assignments',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAiTutorRoute = AppAiTutorRouteImport.update({
+  id: '/ai-tutor',
+  path: '/ai-tutor',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCoursesIdRoute = AppCoursesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AppCoursesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/pricing': typeof PricingRoute
+  '/app/ai-tutor': typeof AppAiTutorRoute
+  '/app/assignments': typeof AppAssignmentsRoute
+  '/app/calendar': typeof AppCalendarRoute
+  '/app/community': typeof AppCommunityRoute
+  '/app/courses': typeof AppCoursesRouteWithChildren
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/flashcards': typeof AppFlashcardsRoute
+  '/app/leaderboard': typeof AppLeaderboardRoute
+  '/app/notes': typeof AppNotesRoute
+  '/app/pomodoro': typeof AppPomodoroRoute
+  '/app/profile': typeof AppProfileRoute
+  '/app/quiz': typeof AppQuizRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/courses/$id': typeof AppCoursesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/pricing': typeof PricingRoute
+  '/app/ai-tutor': typeof AppAiTutorRoute
+  '/app/assignments': typeof AppAssignmentsRoute
+  '/app/calendar': typeof AppCalendarRoute
+  '/app/community': typeof AppCommunityRoute
+  '/app/courses': typeof AppCoursesRouteWithChildren
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/flashcards': typeof AppFlashcardsRoute
+  '/app/leaderboard': typeof AppLeaderboardRoute
+  '/app/notes': typeof AppNotesRoute
+  '/app/pomodoro': typeof AppPomodoroRoute
+  '/app/profile': typeof AppProfileRoute
+  '/app/quiz': typeof AppQuizRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/courses/$id': typeof AppCoursesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/pricing': typeof PricingRoute
+  '/app/ai-tutor': typeof AppAiTutorRoute
+  '/app/assignments': typeof AppAssignmentsRoute
+  '/app/calendar': typeof AppCalendarRoute
+  '/app/community': typeof AppCommunityRoute
+  '/app/courses': typeof AppCoursesRouteWithChildren
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/flashcards': typeof AppFlashcardsRoute
+  '/app/leaderboard': typeof AppLeaderboardRoute
+  '/app/notes': typeof AppNotesRoute
+  '/app/pomodoro': typeof AppPomodoroRoute
+  '/app/profile': typeof AppProfileRoute
+  '/app/quiz': typeof AppQuizRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/courses/$id': typeof AppCoursesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/pricing'
+    | '/app/ai-tutor'
+    | '/app/assignments'
+    | '/app/calendar'
+    | '/app/community'
+    | '/app/courses'
+    | '/app/dashboard'
+    | '/app/flashcards'
+    | '/app/leaderboard'
+    | '/app/notes'
+    | '/app/pomodoro'
+    | '/app/profile'
+    | '/app/quiz'
+    | '/app/settings'
+    | '/app/courses/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/app'
+    | '/pricing'
+    | '/app/ai-tutor'
+    | '/app/assignments'
+    | '/app/calendar'
+    | '/app/community'
+    | '/app/courses'
+    | '/app/dashboard'
+    | '/app/flashcards'
+    | '/app/leaderboard'
+    | '/app/notes'
+    | '/app/pomodoro'
+    | '/app/profile'
+    | '/app/quiz'
+    | '/app/settings'
+    | '/app/courses/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/pricing'
+    | '/app/ai-tutor'
+    | '/app/assignments'
+    | '/app/calendar'
+    | '/app/community'
+    | '/app/courses'
+    | '/app/dashboard'
+    | '/app/flashcards'
+    | '/app/leaderboard'
+    | '/app/notes'
+    | '/app/pomodoro'
+    | '/app/profile'
+    | '/app/quiz'
+    | '/app/settings'
+    | '/app/courses/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  PricingRoute: typeof PricingRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +260,158 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/settings': {
+      id: '/app/settings'
+      path: '/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/quiz': {
+      id: '/app/quiz'
+      path: '/quiz'
+      fullPath: '/app/quiz'
+      preLoaderRoute: typeof AppQuizRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/profile': {
+      id: '/app/profile'
+      path: '/profile'
+      fullPath: '/app/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pomodoro': {
+      id: '/app/pomodoro'
+      path: '/pomodoro'
+      fullPath: '/app/pomodoro'
+      preLoaderRoute: typeof AppPomodoroRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/notes': {
+      id: '/app/notes'
+      path: '/notes'
+      fullPath: '/app/notes'
+      preLoaderRoute: typeof AppNotesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/leaderboard': {
+      id: '/app/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/app/leaderboard'
+      preLoaderRoute: typeof AppLeaderboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/flashcards': {
+      id: '/app/flashcards'
+      path: '/flashcards'
+      fullPath: '/app/flashcards'
+      preLoaderRoute: typeof AppFlashcardsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/dashboard': {
+      id: '/app/dashboard'
+      path: '/dashboard'
+      fullPath: '/app/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/courses': {
+      id: '/app/courses'
+      path: '/courses'
+      fullPath: '/app/courses'
+      preLoaderRoute: typeof AppCoursesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/community': {
+      id: '/app/community'
+      path: '/community'
+      fullPath: '/app/community'
+      preLoaderRoute: typeof AppCommunityRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/calendar': {
+      id: '/app/calendar'
+      path: '/calendar'
+      fullPath: '/app/calendar'
+      preLoaderRoute: typeof AppCalendarRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/assignments': {
+      id: '/app/assignments'
+      path: '/assignments'
+      fullPath: '/app/assignments'
+      preLoaderRoute: typeof AppAssignmentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/ai-tutor': {
+      id: '/app/ai-tutor'
+      path: '/ai-tutor'
+      fullPath: '/app/ai-tutor'
+      preLoaderRoute: typeof AppAiTutorRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/courses/$id': {
+      id: '/app/courses/$id'
+      path: '/$id'
+      fullPath: '/app/courses/$id'
+      preLoaderRoute: typeof AppCoursesIdRouteImport
+      parentRoute: typeof AppCoursesRoute
+    }
   }
 }
 
+interface AppCoursesRouteChildren {
+  AppCoursesIdRoute: typeof AppCoursesIdRoute
+}
+
+const AppCoursesRouteChildren: AppCoursesRouteChildren = {
+  AppCoursesIdRoute: AppCoursesIdRoute,
+}
+
+const AppCoursesRouteWithChildren = AppCoursesRoute._addFileChildren(
+  AppCoursesRouteChildren,
+)
+
+interface AppRouteChildren {
+  AppAiTutorRoute: typeof AppAiTutorRoute
+  AppAssignmentsRoute: typeof AppAssignmentsRoute
+  AppCalendarRoute: typeof AppCalendarRoute
+  AppCommunityRoute: typeof AppCommunityRoute
+  AppCoursesRoute: typeof AppCoursesRouteWithChildren
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppFlashcardsRoute: typeof AppFlashcardsRoute
+  AppLeaderboardRoute: typeof AppLeaderboardRoute
+  AppNotesRoute: typeof AppNotesRoute
+  AppPomodoroRoute: typeof AppPomodoroRoute
+  AppProfileRoute: typeof AppProfileRoute
+  AppQuizRoute: typeof AppQuizRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAiTutorRoute: AppAiTutorRoute,
+  AppAssignmentsRoute: AppAssignmentsRoute,
+  AppCalendarRoute: AppCalendarRoute,
+  AppCommunityRoute: AppCommunityRoute,
+  AppCoursesRoute: AppCoursesRouteWithChildren,
+  AppDashboardRoute: AppDashboardRoute,
+  AppFlashcardsRoute: AppFlashcardsRoute,
+  AppLeaderboardRoute: AppLeaderboardRoute,
+  AppNotesRoute: AppNotesRoute,
+  AppPomodoroRoute: AppPomodoroRoute,
+  AppProfileRoute: AppProfileRoute,
+  AppQuizRoute: AppQuizRoute,
+  AppSettingsRoute: AppSettingsRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  PricingRoute: PricingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
