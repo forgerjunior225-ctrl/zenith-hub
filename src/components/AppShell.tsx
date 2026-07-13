@@ -134,10 +134,10 @@ export function AppShell({ children }: { children?: ReactNode }) {
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
+              initial={{ opacity: 0, y: 30, filter: "blur(12px)", scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
+              exit={{ opacity: 0, y: -30, filter: "blur(12px)", scale: 0.97 }}
+              transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
               className="mx-auto max-w-7xl"
             >
               {children ?? <Outlet />}
