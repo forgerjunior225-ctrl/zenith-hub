@@ -211,66 +211,6 @@ function Landing() {
           </motion.div>
         </div>
       </section>
-      {/* legacy mock preview removed */}
-      {false && (<>
-          <motion.div
-            initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.55 }}
-            className="relative mx-auto mt-20 max-w-5xl"
-          >
-            <Link to="/app/dashboard" className="block">
-              <motion.div whileHover={{ y: -8, scale: 1.005 }} transition={{ type: "spring", stiffness: 200, damping: 20 }} className="relative overflow-hidden rounded-3xl border border-border glass-strong p-2 shadow-[var(--shadow-elegant)]">
-                <div className="grid grid-cols-12 gap-2">
-                  <div className="col-span-3 hidden rounded-2xl bg-surface/60 p-4 md:block">
-                    <div className="mb-3 flex items-center gap-2 text-xs text-muted-foreground">
-                      <div className="h-2 w-2 rounded-full bg-pink" />
-                      <div className="h-2 w-2 rounded-full bg-warning" />
-                      <div className="h-2 w-2 rounded-full bg-success" />
-                    </div>
-                    {["Dashboard", "Courses", "Assignments", "Notes", "AI Tutor", "Calendar"].map((l, i) => (
-                      <div key={l} className={`mb-1 rounded-lg px-2.5 py-2 text-xs ${i === 0 ? "bg-primary/20 text-white" : "text-muted-foreground"}`}>{l}</div>
-                    ))}
-                  </div>
-                  <div className="col-span-12 rounded-2xl bg-surface/40 p-6 md:col-span-9">
-                    <div className="mb-6 flex items-center justify-between">
-                      <div>
-                        <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Good morning, Alex</div>
-                        <div className="mt-1 text-xl font-semibold">You're on a 12-day streak 🔥</div>
-                      </div>
-                      <div className="hidden gap-2 md:flex">
-                        <div className="rounded-full border border-border bg-surface px-3 py-1 text-xs">3 due today</div>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                      {[
-                        { l: "Study hours", v: "4.2h", g: "var(--gradient-cool)" },
-                        { l: "Mastery", v: "87%", g: "var(--gradient-warm)" },
-                        { l: "Streak", v: "12d", g: "linear-gradient(135deg,#6366F1,#8B5CF6)" },
-                        { l: "Focus", v: "94%", g: "linear-gradient(135deg,#22C55E,#06B6D4)" },
-                      ].map((s) => (
-                        <div key={s.l} className="rounded-2xl border border-border bg-surface p-4">
-                          <div className="text-[10px] uppercase tracking-widest text-muted-foreground">{s.l}</div>
-                          <div className="mt-1 text-2xl font-bold">{s.v}</div>
-                          <div className="mt-3 h-1.5 rounded-full bg-white/5"><div className="h-full w-2/3 rounded-full" style={{ background: s.g }} /></div>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-4 grid gap-3 md:grid-cols-3">
-                      {["Linear Algebra", "Organic Chem", "World History"].map((c, i) => (
-                        <div key={c} className="rounded-2xl border border-border bg-surface p-4">
-                          <div className="mb-2 h-16 rounded-xl" style={{ background: ["var(--gradient-cool)","var(--gradient-warm)","var(--gradient-aurora)"][i] }} />
-                          <div className="text-sm font-semibold">{c}</div>
-                          <div className="mt-1 text-xs text-muted-foreground">Chapter {i+3} of 12</div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </Link>
-            <div className="pointer-events-none absolute -inset-x-20 -bottom-20 h-40 rounded-full bg-primary/40 blur-3xl" />
-          </motion.div>
-        </div>
-      </section>
 
       {/* Brands marquee */}
       <section className="relative py-16">
