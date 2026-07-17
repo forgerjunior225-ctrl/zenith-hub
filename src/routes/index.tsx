@@ -34,12 +34,12 @@ export const Route = createFileRoute("/")({
 const brands = ["Stanford", "MIT", "Harvard", "Oxford", "Cambridge", "ETH Zürich", "Yale", "Berkeley", "NYU", "Imperial"];
 
 const features = [
-  { icon: BookOpen, title: "Courses that flow", desc: "Beautifully structured lessons, video, and progress tracking that adapts to how you learn.", to: "/app/courses" as const },
-  { icon: Bot, title: "AI tutor, 24/7", desc: "Ask anything. Get explanations, quizzes, essay feedback and step-by-step problem solving.", to: "/app/ai-tutor" as const },
-  { icon: Timer, title: "Deep focus", desc: "Pomodoro, ambient sound, streaks, and analytics that make studying oddly satisfying.", to: "/app/pomodoro" as const },
-  { icon: Layers, title: "Flashcards & spaced repetition", desc: "Auto-generated decks from your notes. Remember more, review less.", to: "/app/flashcards" as const },
-  { icon: Calendar, title: "Every deadline, one calendar", desc: "Assignments, exams, classes, and personal goals — synced across every device.", to: "/app/calendar" as const },
-  { icon: LineChart, title: "Progress you can feel", desc: "Beautiful analytics for study hours, streaks, mastery, and mood.", to: "/app/dashboard" as const },
+  { icon: BookOpen, title: "Courses that flow", desc: "Beautifully structured lessons, video, and progress tracking that adapts to how you learn.", to: "/app/courses" as const, image: featCourses },
+  { icon: Bot, title: "AI tutor, 24/7", desc: "Ask anything. Get explanations, quizzes, essay feedback and step-by-step problem solving.", to: "/app/ai-tutor" as const, image: featAi },
+  { icon: Timer, title: "Deep focus", desc: "Pomodoro, ambient sound, streaks, and analytics that make studying oddly satisfying.", to: "/app/pomodoro" as const, image: featFocus },
+  { icon: Layers, title: "Flashcards & spaced repetition", desc: "Auto-generated decks from your notes. Remember more, review less.", to: "/app/flashcards" as const, image: featCards },
+  { icon: Calendar, title: "Every deadline, one calendar", desc: "Assignments, exams, classes, and personal goals — synced across every device.", to: "/app/calendar" as const, image: featCalendar },
+  { icon: LineChart, title: "Progress you can feel", desc: "Beautiful analytics for study hours, streaks, mastery, and mood.", to: "/app/dashboard" as const, image: featAnalytics },
 ];
 
 const timeline = [
