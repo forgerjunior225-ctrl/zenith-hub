@@ -107,6 +107,11 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="dark">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme')||'dark';var c=document.documentElement.classList;c.remove('dark','light');c.add(t);}catch(e){}})();`,
+          }}
+        />
         <HeadContent />
       </head>
       <body>
