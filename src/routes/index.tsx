@@ -7,6 +7,17 @@ import {
 } from "lucide-react";
 import { Blobs } from "../components/Blobs";
 import { ThemeToggle } from "../components/ThemeToggle";
+import featCourses from "../assets/feat-courses.jpg";
+import featAi from "../assets/feat-ai.jpg";
+import featFocus from "../assets/feat-focus.jpg";
+import featCards from "../assets/feat-cards.jpg";
+import featCalendar from "../assets/feat-calendar.jpg";
+import featAnalytics from "../assets/feat-analytics.jpg";
+import avatar1 from "../assets/avatar-1.jpg";
+import avatar2 from "../assets/avatar-2.jpg";
+import avatar3 from "../assets/avatar-3.jpg";
+import avatar4 from "../assets/avatar-4.jpg";
+import heroShowcase from "../assets/hero-showcase.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
