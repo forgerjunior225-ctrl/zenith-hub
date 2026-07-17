@@ -302,14 +302,20 @@ function Landing() {
                 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.06, ease: [0.2,0.8,0.2,1] }}
                 whileHover={hoverLift} whileTap={tap}
               >
-                <Link to={f.to} className="group relative block overflow-hidden rounded-3xl border border-border bg-surface/40 p-6 card-hover">
-                  <motion.div whileHover={{ rotate: 8, scale: 1.1 }} className="mb-5 grid h-11 w-11 place-items-center rounded-2xl" style={{ background: "var(--gradient-aurora)" }}>
-                    <f.icon className="h-5 w-5 text-white" />
-                  </motion.div>
-                  <h3 className="text-lg font-semibold">{f.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{f.desc}</p>
-                  <div className="mt-4 inline-flex items-center gap-1 text-xs text-primary opacity-0 transition group-hover:opacity-100">
-                    Open <ArrowRight className="h-3 w-3" />
+                <Link to={f.to} className="group relative block overflow-hidden rounded-3xl border border-border bg-surface/40 card-hover">
+                  <div className="relative h-40 overflow-hidden">
+                    <img src={f.image} alt={f.title} loading="lazy" width={768} height={512} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent" />
+                    <motion.div whileHover={{ rotate: 8, scale: 1.1 }} className="absolute bottom-3 left-3 grid h-11 w-11 place-items-center rounded-2xl shadow-[var(--shadow-glow)]" style={{ background: "var(--gradient-aurora)" }}>
+                      <f.icon className="h-5 w-5 text-white" />
+                    </motion.div>
+                  </div>
+                  <div className="p-6 pt-4">
+                    <h3 className="text-lg font-semibold">{f.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">{f.desc}</p>
+                    <div className="mt-4 inline-flex items-center gap-1 text-xs text-primary opacity-0 transition group-hover:opacity-100">
+                      Open <ArrowRight className="h-3 w-3" />
+                    </div>
                   </div>
                   <div className="pointer-events-none absolute -bottom-24 -right-24 h-48 w-48 rounded-full bg-primary/20 blur-3xl opacity-0 transition group-hover:opacity-100" />
                 </Link>
