@@ -202,6 +202,22 @@ function Landing() {
             className="relative mx-auto mt-20 max-w-5xl"
           >
             <Link to="/app/dashboard" className="block">
+              <motion.div whileHover={{ y: -8, scale: 1.005 }} transition={{ type: "spring", stiffness: 200, damping: 20 }} className="relative overflow-hidden rounded-3xl border border-border glass-strong shadow-[var(--shadow-elegant)]">
+                <img src={heroShowcase} alt="StudentHub workspace" width={1600} height={1000} className="h-auto w-full object-cover" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+              </motion.div>
+            </Link>
+            <div className="pointer-events-none absolute -inset-x-20 -bottom-20 h-40 rounded-full bg-primary/40 blur-3xl" />
+          </motion.div>
+        </div>
+      </section>
+      {/* legacy mock preview removed */}
+      {false && (<>
+          <motion.div
+            initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.55 }}
+            className="relative mx-auto mt-20 max-w-5xl"
+          >
+            <Link to="/app/dashboard" className="block">
               <motion.div whileHover={{ y: -8, scale: 1.005 }} transition={{ type: "spring", stiffness: 200, damping: 20 }} className="relative overflow-hidden rounded-3xl border border-border glass-strong p-2 shadow-[var(--shadow-elegant)]">
                 <div className="grid grid-cols-12 gap-2">
                   <div className="col-span-3 hidden rounded-2xl bg-surface/60 p-4 md:block">
