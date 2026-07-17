@@ -6,6 +6,7 @@ import {
   ListChecks, User, Settings, LayoutDashboard,
 } from "lucide-react";
 import { Blobs } from "../components/Blobs";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 export const Route = createFileRoute("/")({
   head: () => ({
