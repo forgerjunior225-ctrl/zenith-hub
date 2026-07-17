@@ -50,10 +50,10 @@ const timeline = [
 ];
 
 const testimonials = [
-  { name: "Amelia R.", role: "Pre-med, Stanford", quote: "StudentHub replaced Notion, Anki, and my calendar. My grades went up. My stress went down.", avatar: "A" },
-  { name: "Kenji T.", role: "CS, ETH Zürich", quote: "The AI tutor explains proofs better than half my TAs. It's genuinely uncanny.", avatar: "K" },
-  { name: "Priya S.", role: "Law, Oxford", quote: "I've never seen a study app this beautiful. It makes 8-hour sessions feel light.", avatar: "P" },
-  { name: "Marcus V.", role: "MBA, INSEAD", quote: "Every feature I wished Notion had, plus the aesthetics of Linear. This is the one.", avatar: "M" },
+  { name: "Amelia R.", role: "Pre-med, Stanford", quote: "StudentHub replaced Notion, Anki, and my calendar. My grades went up. My stress went down.", avatar: avatar1 },
+  { name: "Kenji T.", role: "CS, ETH Zürich", quote: "The AI tutor explains proofs better than half my TAs. It's genuinely uncanny.", avatar: avatar2 },
+  { name: "Priya S.", role: "Law, Oxford", quote: "I've never seen a study app this beautiful. It makes 8-hour sessions feel light.", avatar: avatar3 },
+  { name: "Marcus V.", role: "MBA, INSEAD", quote: "Every feature I wished Notion had, plus the aesthetics of Linear. This is the one.", avatar: avatar4 },
 ];
 
 const plans = [
