@@ -6,6 +6,7 @@ import {
   ListChecks, User, Settings, LayoutDashboard,
 } from "lucide-react";
 import { Blobs } from "../components/Blobs";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -104,6 +105,7 @@ function Landing() {
             ))}
           </div>
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <Link to="/pricing" className="hidden rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground md:inline-block">Pricing</Link>
             <motion.div whileHover={hoverLift} whileTap={tap}>
               <Link to="/app/dashboard" className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition hover:opacity-90">

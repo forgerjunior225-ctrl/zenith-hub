@@ -61,6 +61,7 @@
 }
 
 :root, .dark {
+  color-scheme: dark;
   --radius: 1.25rem;
 
   /* Enterprise dark palette */
@@ -120,6 +121,46 @@
 
   --shadow-glow: 0 20px 60px -20px rgba(99, 102, 241, 0.6);
   --shadow-elegant: 0 30px 80px -20px rgba(2, 6, 23, 0.7);
+}
+
+html.light {
+  color-scheme: light;
+  --background: oklch(0.985 0.005 265);
+  --foreground: oklch(0.18 0.03 265);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.96 0.008 265);
+
+  --card: oklch(1 0 0 / 0.85);
+  --card-foreground: oklch(0.18 0.03 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 265);
+
+  --primary: oklch(0.55 0.22 275);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.94 0.01 265);
+  --secondary-foreground: oklch(0.2 0.03 265);
+  --muted: oklch(0.94 0.008 265);
+  --muted-foreground: oklch(0.45 0.02 265);
+  --accent: oklch(0.6 0.15 210);
+  --accent-foreground: oklch(1 0 0);
+
+  --border: oklch(0.18 0.03 265 / 0.12);
+  --input: oklch(0.18 0.03 265 / 0.12);
+  --ring: oklch(0.55 0.22 275);
+
+  --sidebar: oklch(1 0 0 / 0.85);
+  --sidebar-foreground: oklch(0.2 0.03 265);
+  --sidebar-accent: oklch(0.94 0.01 265);
+  --sidebar-accent-foreground: oklch(0.2 0.03 265);
+  --sidebar-border: oklch(0.18 0.03 265 / 0.08);
+
+  --gradient-mesh: radial-gradient(at 20% 20%, rgba(99,102,241,0.18) 0px, transparent 50%),
+                   radial-gradient(at 80% 10%, rgba(236,72,153,0.14) 0px, transparent 50%),
+                   radial-gradient(at 60% 80%, rgba(6,182,212,0.14) 0px, transparent 50%),
+                   radial-gradient(at 10% 90%, rgba(139,92,246,0.14) 0px, transparent 50%);
+
+  --shadow-glow: 0 20px 60px -20px rgba(99, 102, 241, 0.35);
+  --shadow-elegant: 0 30px 80px -20px rgba(15, 23, 42, 0.18);
 }
 
 @layer base {

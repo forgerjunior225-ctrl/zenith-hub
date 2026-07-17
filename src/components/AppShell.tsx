@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { ThemeToggle } from "./ThemeToggle";
 
 const nav = [
   { section: "Workspace", items: [
@@ -123,6 +124,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
               <kbd className="hidden rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px] md:inline">K</kbd>
             </div>
           </div>
+          <ThemeToggle />
           <button className="relative rounded-full border border-border bg-surface/60 p-2.5">
             <Bell className="h-4 w-4" />
             <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-pink" />
