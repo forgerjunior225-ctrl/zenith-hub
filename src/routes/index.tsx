@@ -7,6 +7,17 @@ import {
 } from "lucide-react";
 import { Blobs } from "../components/Blobs";
 import { ThemeToggle } from "../components/ThemeToggle";
+import featCourses from "../assets/feat-courses.jpg";
+import featAi from "../assets/feat-ai.jpg";
+import featFocus from "../assets/feat-focus.jpg";
+import featCards from "../assets/feat-cards.jpg";
+import featCalendar from "../assets/feat-calendar.jpg";
+import featAnalytics from "../assets/feat-analytics.jpg";
+import avatar1 from "../assets/avatar-1.jpg";
+import avatar2 from "../assets/avatar-2.jpg";
+import avatar3 from "../assets/avatar-3.jpg";
+import avatar4 from "../assets/avatar-4.jpg";
+import heroShowcase from "../assets/hero-showcase.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,12 +34,12 @@ export const Route = createFileRoute("/")({
 const brands = ["Stanford", "MIT", "Harvard", "Oxford", "Cambridge", "ETH Zürich", "Yale", "Berkeley", "NYU", "Imperial"];
 
 const features = [
-  { icon: BookOpen, title: "Courses that flow", desc: "Beautifully structured lessons, video, and progress tracking that adapts to how you learn.", to: "/app/courses" as const },
-  { icon: Bot, title: "AI tutor, 24/7", desc: "Ask anything. Get explanations, quizzes, essay feedback and step-by-step problem solving.", to: "/app/ai-tutor" as const },
-  { icon: Timer, title: "Deep focus", desc: "Pomodoro, ambient sound, streaks, and analytics that make studying oddly satisfying.", to: "/app/pomodoro" as const },
-  { icon: Layers, title: "Flashcards & spaced repetition", desc: "Auto-generated decks from your notes. Remember more, review less.", to: "/app/flashcards" as const },
-  { icon: Calendar, title: "Every deadline, one calendar", desc: "Assignments, exams, classes, and personal goals — synced across every device.", to: "/app/calendar" as const },
-  { icon: LineChart, title: "Progress you can feel", desc: "Beautiful analytics for study hours, streaks, mastery, and mood.", to: "/app/dashboard" as const },
+  { icon: BookOpen, title: "Courses that flow", desc: "Beautifully structured lessons, video, and progress tracking that adapts to how you learn.", to: "/app/courses" as const, image: featCourses },
+  { icon: Bot, title: "AI tutor, 24/7", desc: "Ask anything. Get explanations, quizzes, essay feedback and step-by-step problem solving.", to: "/app/ai-tutor" as const, image: featAi },
+  { icon: Timer, title: "Deep focus", desc: "Pomodoro, ambient sound, streaks, and analytics that make studying oddly satisfying.", to: "/app/pomodoro" as const, image: featFocus },
+  { icon: Layers, title: "Flashcards & spaced repetition", desc: "Auto-generated decks from your notes. Remember more, review less.", to: "/app/flashcards" as const, image: featCards },
+  { icon: Calendar, title: "Every deadline, one calendar", desc: "Assignments, exams, classes, and personal goals — synced across every device.", to: "/app/calendar" as const, image: featCalendar },
+  { icon: LineChart, title: "Progress you can feel", desc: "Beautiful analytics for study hours, streaks, mastery, and mood.", to: "/app/dashboard" as const, image: featAnalytics },
 ];
 
 const timeline = [
@@ -39,10 +50,10 @@ const timeline = [
 ];
 
 const testimonials = [
-  { name: "Amelia R.", role: "Pre-med, Stanford", quote: "StudentHub replaced Notion, Anki, and my calendar. My grades went up. My stress went down.", avatar: "A" },
-  { name: "Kenji T.", role: "CS, ETH Zürich", quote: "The AI tutor explains proofs better than half my TAs. It's genuinely uncanny.", avatar: "K" },
-  { name: "Priya S.", role: "Law, Oxford", quote: "I've never seen a study app this beautiful. It makes 8-hour sessions feel light.", avatar: "P" },
-  { name: "Marcus V.", role: "MBA, INSEAD", quote: "Every feature I wished Notion had, plus the aesthetics of Linear. This is the one.", avatar: "M" },
+  { name: "Amelia R.", role: "Pre-med, Stanford", quote: "StudentHub replaced Notion, Anki, and my calendar. My grades went up. My stress went down.", avatar: avatar1 },
+  { name: "Kenji T.", role: "CS, ETH Zürich", quote: "The AI tutor explains proofs better than half my TAs. It's genuinely uncanny.", avatar: avatar2 },
+  { name: "Priya S.", role: "Law, Oxford", quote: "I've never seen a study app this beautiful. It makes 8-hour sessions feel light.", avatar: avatar3 },
+  { name: "Marcus V.", role: "MBA, INSEAD", quote: "Every feature I wished Notion had, plus the aesthetics of Linear. This is the one.", avatar: avatar4 },
 ];
 
 const plans = [
@@ -191,53 +202,9 @@ function Landing() {
             className="relative mx-auto mt-20 max-w-5xl"
           >
             <Link to="/app/dashboard" className="block">
-              <motion.div whileHover={{ y: -8, scale: 1.005 }} transition={{ type: "spring", stiffness: 200, damping: 20 }} className="relative overflow-hidden rounded-3xl border border-border glass-strong p-2 shadow-[var(--shadow-elegant)]">
-                <div className="grid grid-cols-12 gap-2">
-                  <div className="col-span-3 hidden rounded-2xl bg-surface/60 p-4 md:block">
-                    <div className="mb-3 flex items-center gap-2 text-xs text-muted-foreground">
-                      <div className="h-2 w-2 rounded-full bg-pink" />
-                      <div className="h-2 w-2 rounded-full bg-warning" />
-                      <div className="h-2 w-2 rounded-full bg-success" />
-                    </div>
-                    {["Dashboard", "Courses", "Assignments", "Notes", "AI Tutor", "Calendar"].map((l, i) => (
-                      <div key={l} className={`mb-1 rounded-lg px-2.5 py-2 text-xs ${i === 0 ? "bg-primary/20 text-white" : "text-muted-foreground"}`}>{l}</div>
-                    ))}
-                  </div>
-                  <div className="col-span-12 rounded-2xl bg-surface/40 p-6 md:col-span-9">
-                    <div className="mb-6 flex items-center justify-between">
-                      <div>
-                        <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Good morning, Alex</div>
-                        <div className="mt-1 text-xl font-semibold">You're on a 12-day streak 🔥</div>
-                      </div>
-                      <div className="hidden gap-2 md:flex">
-                        <div className="rounded-full border border-border bg-surface px-3 py-1 text-xs">3 due today</div>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                      {[
-                        { l: "Study hours", v: "4.2h", g: "var(--gradient-cool)" },
-                        { l: "Mastery", v: "87%", g: "var(--gradient-warm)" },
-                        { l: "Streak", v: "12d", g: "linear-gradient(135deg,#6366F1,#8B5CF6)" },
-                        { l: "Focus", v: "94%", g: "linear-gradient(135deg,#22C55E,#06B6D4)" },
-                      ].map((s) => (
-                        <div key={s.l} className="rounded-2xl border border-border bg-surface p-4">
-                          <div className="text-[10px] uppercase tracking-widest text-muted-foreground">{s.l}</div>
-                          <div className="mt-1 text-2xl font-bold">{s.v}</div>
-                          <div className="mt-3 h-1.5 rounded-full bg-white/5"><div className="h-full w-2/3 rounded-full" style={{ background: s.g }} /></div>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-4 grid gap-3 md:grid-cols-3">
-                      {["Linear Algebra", "Organic Chem", "World History"].map((c, i) => (
-                        <div key={c} className="rounded-2xl border border-border bg-surface p-4">
-                          <div className="mb-2 h-16 rounded-xl" style={{ background: ["var(--gradient-cool)","var(--gradient-warm)","var(--gradient-aurora)"][i] }} />
-                          <div className="text-sm font-semibold">{c}</div>
-                          <div className="mt-1 text-xs text-muted-foreground">Chapter {i+3} of 12</div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+              <motion.div whileHover={{ y: -8, scale: 1.005 }} transition={{ type: "spring", stiffness: 200, damping: 20 }} className="relative overflow-hidden rounded-3xl border border-border glass-strong shadow-[var(--shadow-elegant)]">
+                <img src={heroShowcase} alt="StudentHub workspace" width={1600} height={1000} className="h-auto w-full object-cover" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
               </motion.div>
             </Link>
             <div className="pointer-events-none absolute -inset-x-20 -bottom-20 h-40 rounded-full bg-primary/40 blur-3xl" />
@@ -291,14 +258,20 @@ function Landing() {
                 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.06, ease: [0.2,0.8,0.2,1] }}
                 whileHover={hoverLift} whileTap={tap}
               >
-                <Link to={f.to} className="group relative block overflow-hidden rounded-3xl border border-border bg-surface/40 p-6 card-hover">
-                  <motion.div whileHover={{ rotate: 8, scale: 1.1 }} className="mb-5 grid h-11 w-11 place-items-center rounded-2xl" style={{ background: "var(--gradient-aurora)" }}>
-                    <f.icon className="h-5 w-5 text-white" />
-                  </motion.div>
-                  <h3 className="text-lg font-semibold">{f.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{f.desc}</p>
-                  <div className="mt-4 inline-flex items-center gap-1 text-xs text-primary opacity-0 transition group-hover:opacity-100">
-                    Open <ArrowRight className="h-3 w-3" />
+                <Link to={f.to} className="group relative block overflow-hidden rounded-3xl border border-border bg-surface/40 card-hover">
+                  <div className="relative h-40 overflow-hidden">
+                    <img src={f.image} alt={f.title} loading="lazy" width={768} height={512} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent" />
+                    <motion.div whileHover={{ rotate: 8, scale: 1.1 }} className="absolute bottom-3 left-3 grid h-11 w-11 place-items-center rounded-2xl shadow-[var(--shadow-glow)]" style={{ background: "var(--gradient-aurora)" }}>
+                      <f.icon className="h-5 w-5 text-white" />
+                    </motion.div>
+                  </div>
+                  <div className="p-6 pt-4">
+                    <h3 className="text-lg font-semibold">{f.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">{f.desc}</p>
+                    <div className="mt-4 inline-flex items-center gap-1 text-xs text-primary opacity-0 transition group-hover:opacity-100">
+                      Open <ArrowRight className="h-3 w-3" />
+                    </div>
                   </div>
                   <div className="pointer-events-none absolute -bottom-24 -right-24 h-48 w-48 rounded-full bg-primary/20 blur-3xl opacity-0 transition group-hover:opacity-100" />
                 </Link>
@@ -363,7 +336,7 @@ function Landing() {
                   </div>
                   <p className="text-lg leading-relaxed">"{t.quote}"</p>
                   <div className="mt-6 flex items-center gap-3">
-                    <div className="grid h-10 w-10 place-items-center rounded-full text-sm font-semibold text-white" style={{ background: "var(--gradient-aurora)" }}>{t.avatar}</div>
+                    <img src={t.avatar} alt={t.name} loading="lazy" width={80} height={80} className="h-11 w-11 rounded-full object-cover ring-2 ring-primary/40" />
                     <div>
                       <div className="text-sm font-semibold">{t.name}</div>
                       <div className="text-xs text-muted-foreground">{t.role}</div>
