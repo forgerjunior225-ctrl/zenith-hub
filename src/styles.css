@@ -61,6 +61,7 @@
 }
 
 :root, .dark {
+  color-scheme: dark;
   --radius: 1.25rem;
 
   /* Enterprise dark palette */
