@@ -25,6 +25,7 @@ import { Route as AppCommunityRouteImport } from './routes/app.community'
 import { Route as AppCalendarRouteImport } from './routes/app.calendar'
 import { Route as AppAssignmentsRouteImport } from './routes/app.assignments'
 import { Route as AppAiTutorRouteImport } from './routes/app.ai-tutor'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AppCoursesIdRouteImport } from './routes/app.courses.$id'
 
 const PricingRoute = PricingRouteImport.update({
@@ -107,6 +108,11 @@ const AppAiTutorRoute = AppAiTutorRouteImport.update({
   path: '/ai-tutor',
   getParentRoute: () => AppRoute,
 } as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppCoursesIdRoute = AppCoursesIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/pricing': typeof PricingRoute
+  '/api/chat': typeof ApiChatRoute
   '/app/ai-tutor': typeof AppAiTutorRoute
   '/app/assignments': typeof AppAssignmentsRoute
   '/app/calendar': typeof AppCalendarRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/pricing': typeof PricingRoute
+  '/api/chat': typeof ApiChatRoute
   '/app/ai-tutor': typeof AppAiTutorRoute
   '/app/assignments': typeof AppAssignmentsRoute
   '/app/calendar': typeof AppCalendarRoute
@@ -156,6 +164,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/pricing': typeof PricingRoute
+  '/api/chat': typeof ApiChatRoute
   '/app/ai-tutor': typeof AppAiTutorRoute
   '/app/assignments': typeof AppAssignmentsRoute
   '/app/calendar': typeof AppCalendarRoute
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/pricing'
+    | '/api/chat'
     | '/app/ai-tutor'
     | '/app/assignments'
     | '/app/calendar'
@@ -196,6 +206,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/pricing'
+    | '/api/chat'
     | '/app/ai-tutor'
     | '/app/assignments'
     | '/app/calendar'
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/pricing'
+    | '/api/chat'
     | '/app/ai-tutor'
     | '/app/assignments'
     | '/app/calendar'
@@ -235,6 +247,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
   PricingRoute: typeof PricingRoute
+  ApiChatRoute: typeof ApiChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -351,6 +364,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAiTutorRouteImport
       parentRoute: typeof AppRoute
     }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/app/courses/$id': {
       id: '/app/courses/$id'
       path: '/$id'
@@ -411,6 +431,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
   PricingRoute: PricingRoute,
+  ApiChatRoute: ApiChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
