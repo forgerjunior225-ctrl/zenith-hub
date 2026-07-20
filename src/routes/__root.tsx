@@ -13,6 +13,7 @@ import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CommandPalette } from "../components/CommandPalette";
+import { I18nProvider } from "../lib/i18n";
 
 function NotFoundComponent() {
   return (
@@ -126,9 +127,11 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
-      <CommandPalette />
-      <Toaster theme="dark" position="top-right" richColors />
+      <I18nProvider>
+        <Outlet />
+        <CommandPalette />
+        <Toaster theme="dark" position="top-right" richColors />
+      </I18nProvider>
     </QueryClientProvider>
   );
 }

@@ -7,34 +7,39 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useI18n, dict } from "../lib/i18n";
+
+type DictKey = keyof typeof dict;
 
 const nav = [
-  { section: "Workspace", items: [
-    { icon: LayoutDashboard, label: "Dashboard", to: "/app/dashboard" as const },
-    { icon: BookOpen, label: "Courses", to: "/app/courses" as const },
-    { icon: ClipboardList, label: "Assignments", to: "/app/assignments" as const },
-    { icon: Calendar, label: "Calendar", to: "/app/calendar" as const },
+  { section: "sec.workspace" as DictKey, items: [
+    { icon: LayoutDashboard, label: "item.dashboard" as DictKey, to: "/app/dashboard" as const },
+    { icon: BookOpen, label: "item.courses" as DictKey, to: "/app/courses" as const },
+    { icon: ClipboardList, label: "item.assignments" as DictKey, to: "/app/assignments" as const },
+    { icon: Calendar, label: "item.calendar" as DictKey, to: "/app/calendar" as const },
   ]},
-  { section: "Focus", items: [
-    { icon: Timer, label: "Pomodoro", to: "/app/pomodoro" as const },
-    { icon: StickyNote, label: "Notes", to: "/app/notes" as const },
+  { section: "sec.focus" as DictKey, items: [
+    { icon: Timer, label: "item.pomodoro" as DictKey, to: "/app/pomodoro" as const },
+    { icon: StickyNote, label: "item.notes" as DictKey, to: "/app/notes" as const },
   ]},
-  { section: "Study", items: [
-    { icon: Layers, label: "Flashcards", to: "/app/flashcards" as const },
-    { icon: ListChecks, label: "Quiz Center", to: "/app/quiz" as const },
-    { icon: Bot, label: "AI Tutor", to: "/app/ai-tutor" as const },
+  { section: "sec.study" as DictKey, items: [
+    { icon: Layers, label: "item.flashcards" as DictKey, to: "/app/flashcards" as const },
+    { icon: ListChecks, label: "item.quiz" as DictKey, to: "/app/quiz" as const },
+    { icon: Bot, label: "item.aiTutor" as DictKey, to: "/app/ai-tutor" as const },
   ]},
-  { section: "Social", items: [
-    { icon: Users, label: "Community", to: "/app/community" as const },
-    { icon: Trophy, label: "Leaderboard", to: "/app/leaderboard" as const },
+  { section: "sec.social" as DictKey, items: [
+    { icon: Users, label: "item.community" as DictKey, to: "/app/community" as const },
+    { icon: Trophy, label: "item.leaderboard" as DictKey, to: "/app/leaderboard" as const },
   ]},
-  { section: "Account", items: [
-    { icon: User, label: "Profile", to: "/app/profile" as const },
-    { icon: Settings, label: "Settings", to: "/app/settings" as const },
+  { section: "sec.account" as DictKey, items: [
+    { icon: User, label: "item.profile" as DictKey, to: "/app/profile" as const },
+    { icon: Settings, label: "item.settings" as DictKey, to: "/app/settings" as const },
   ]},
 ];
 
 export function AppShell({ children }: { children?: ReactNode }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const location = useLocation();
@@ -71,14 +76,14 @@ export function AppShell({ children }: { children?: ReactNode }) {
 
         <div className="mt-5 flex items-center gap-2 rounded-xl border border-border bg-surface/60 px-3 py-2 text-xs text-muted-foreground">
           <Search className="h-3.5 w-3.5" />
-          <span className="flex-1">Quick search</span>
+          <span className="flex-1">{t("top.quickSearch")}</span>
           <kbd className="rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px]">⌘K</kbd>
         </div>
 
         <nav className="mt-6 space-y-6 overflow-y-auto pb-8" style={{ maxHeight: "calc(100vh - 180px)" }}>
           {nav.map((sec) => (
             <div key={sec.section}>
-              <div className="mb-2 px-3 text-[10px] uppercase tracking-widest text-muted-foreground">{sec.section}</div>
+              <div className="mb-2 px-3 text-[10px] uppercase tracking-widest text-muted-foreground">{t(sec.section)}</div>
               {sec.items.map((item) => {
                 const active = location.pathname === item.to;
                 return (
@@ -88,7 +93,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
                   >
                     {active && <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r-full bg-primary" />}
                     <item.icon className={`h-4 w-4 ${active ? "text-primary" : ""}`} />
-                    {item.label}
+                    {t(item.label)}
                   </Link>
                 );
               })}
@@ -101,7 +106,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
             <div className="grid h-9 w-9 place-items-center rounded-full text-sm font-semibold text-white" style={{ background: "var(--gradient-aurora)" }}>A</div>
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-medium">Alex Rivera</div>
-              <div className="truncate text-[11px] text-muted-foreground">Pro plan</div>
+              <div className="truncate text-[11px] text-muted-foreground">{t("top.pro")}</div>
             </div>
             <Settings className="h-4 w-4 text-muted-foreground" />
           </div>
@@ -117,13 +122,14 @@ export function AppShell({ children }: { children?: ReactNode }) {
           </button>
           <div className="flex flex-1 items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-2 text-sm text-muted-foreground">
             <Search className="h-4 w-4" />
-            <span className="hidden md:inline">Search everything...</span>
-            <span className="md:hidden">Search</span>
+            <span className="hidden md:inline">{t("top.searchAll")}</span>
+            <span className="md:hidden">{t("top.search")}</span>
             <div className="ml-auto flex items-center gap-1">
               <kbd className="hidden rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px] md:inline-flex"><CmdIcon className="h-2.5 w-2.5" /></kbd>
               <kbd className="hidden rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px] md:inline">K</kbd>
             </div>
           </div>
+          <LanguageSwitcher />
           <ThemeToggle />
           <button className="relative rounded-full border border-border bg-surface/60 p-2.5">
             <Bell className="h-4 w-4" />

@@ -7,6 +7,8 @@ import {
 } from "lucide-react";
 import { Blobs } from "../components/Blobs";
 import { ThemeToggle } from "../components/ThemeToggle";
+import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { useI18n } from "../lib/i18n";
 import featCourses from "../assets/feat-courses.jpg";
 import featAi from "../assets/feat-ai.jpg";
 import featFocus from "../assets/feat-focus.jpg";
@@ -88,6 +90,7 @@ const tap = { scale: 0.96 };
 const hoverLift = { y: -6, scale: 1.02 };
 
 function Landing() {
+  const { t } = useI18n();
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
       {/* Nav */}
@@ -104,11 +107,11 @@ function Landing() {
           </Link>
           <div className="hidden items-center gap-1 md:flex">
             {[
-              { l: "Features", href: "#features", type: "hash" as const },
-              { l: "How it works", href: "#how-it-works", type: "hash" as const },
-              { l: "Pricing", to: "/pricing" as const, type: "link" as const },
-              { l: "Community", to: "/app/community" as const, type: "link" as const },
-              { l: "Dashboard", to: "/app/dashboard" as const, type: "link" as const },
+              { l: t("nav.features"), href: "#features", type: "hash" as const },
+              { l: t("nav.how"), href: "#how-it-works", type: "hash" as const },
+              { l: t("nav.pricing"), to: "/pricing" as const, type: "link" as const },
+              { l: t("nav.community"), to: "/app/community" as const, type: "link" as const },
+              { l: t("nav.dashboard"), to: "/app/dashboard" as const, type: "link" as const },
             ].map((item) => item.type === "hash" ? (
               <a key={item.l} href={item.href} className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition hover:bg-surface/60 hover:text-foreground">{item.l}</a>
             ) : (
@@ -116,11 +119,12 @@ function Landing() {
             ))}
           </div>
           <div className="flex items-center gap-2">
+            <LanguageSwitcher />
             <ThemeToggle />
-            <Link to="/pricing" className="hidden rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground md:inline-block">Pricing</Link>
+            <Link to="/pricing" className="hidden rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground md:inline-block">{t("nav.pricing")}</Link>
             <motion.div whileHover={hoverLift} whileTap={tap}>
               <Link to="/app/dashboard" className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition hover:opacity-90">
-                Open app <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                {t("nav.openApp")} <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
               </Link>
             </motion.div>
           </div>
@@ -145,7 +149,7 @@ function Landing() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
             </span>
-            v4.0 — Now with AI Study Coach
+            {t("hero.badge")}
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 30, filter: "blur(12px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.9, ease: [0.2,0.8,0.2,1] }}
@@ -168,15 +172,15 @@ function Landing() {
           >
             <motion.div whileHover={hoverLift} whileTap={tap}>
               <Link to="/app/dashboard" className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white shadow-[var(--shadow-glow)] transition" style={{ background: "var(--gradient-aurora)" }}>
-                Start studying free <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                {t("hero.cta.start")} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </Link>
             </motion.div>
             <motion.a whileHover={hoverLift} whileTap={tap} href="#features" className="inline-flex items-center gap-2 rounded-full border border-border glass px-6 py-3 text-sm font-medium transition hover:border-primary/50">
-              <Zap className="h-4 w-4" /> See features
+              <Zap className="h-4 w-4" /> {t("hero.cta.features")}
             </motion.a>
             <motion.div whileHover={hoverLift} whileTap={tap}>
               <Link to="/pricing" className="inline-flex items-center gap-2 rounded-full border border-border glass px-6 py-3 text-sm font-medium transition hover:border-primary/50">
-                View pricing
+                {t("hero.cta.pricing")}
               </Link>
             </motion.div>
           </motion.div>
