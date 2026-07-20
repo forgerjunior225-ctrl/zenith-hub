@@ -7,30 +7,34 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useI18n, dict } from "../lib/i18n";
+
+type DictKey = keyof typeof dict;
 
 const nav = [
-  { section: "Workspace", items: [
-    { icon: LayoutDashboard, label: "Dashboard", to: "/app/dashboard" as const },
-    { icon: BookOpen, label: "Courses", to: "/app/courses" as const },
-    { icon: ClipboardList, label: "Assignments", to: "/app/assignments" as const },
-    { icon: Calendar, label: "Calendar", to: "/app/calendar" as const },
+  { section: "sec.workspace" as DictKey, items: [
+    { icon: LayoutDashboard, label: "item.dashboard" as DictKey, to: "/app/dashboard" as const },
+    { icon: BookOpen, label: "item.courses" as DictKey, to: "/app/courses" as const },
+    { icon: ClipboardList, label: "item.assignments" as DictKey, to: "/app/assignments" as const },
+    { icon: Calendar, label: "item.calendar" as DictKey, to: "/app/calendar" as const },
   ]},
-  { section: "Focus", items: [
-    { icon: Timer, label: "Pomodoro", to: "/app/pomodoro" as const },
-    { icon: StickyNote, label: "Notes", to: "/app/notes" as const },
+  { section: "sec.focus" as DictKey, items: [
+    { icon: Timer, label: "item.pomodoro" as DictKey, to: "/app/pomodoro" as const },
+    { icon: StickyNote, label: "item.notes" as DictKey, to: "/app/notes" as const },
   ]},
-  { section: "Study", items: [
-    { icon: Layers, label: "Flashcards", to: "/app/flashcards" as const },
-    { icon: ListChecks, label: "Quiz Center", to: "/app/quiz" as const },
-    { icon: Bot, label: "AI Tutor", to: "/app/ai-tutor" as const },
+  { section: "sec.study" as DictKey, items: [
+    { icon: Layers, label: "item.flashcards" as DictKey, to: "/app/flashcards" as const },
+    { icon: ListChecks, label: "item.quiz" as DictKey, to: "/app/quiz" as const },
+    { icon: Bot, label: "item.aiTutor" as DictKey, to: "/app/ai-tutor" as const },
   ]},
-  { section: "Social", items: [
-    { icon: Users, label: "Community", to: "/app/community" as const },
-    { icon: Trophy, label: "Leaderboard", to: "/app/leaderboard" as const },
+  { section: "sec.social" as DictKey, items: [
+    { icon: Users, label: "item.community" as DictKey, to: "/app/community" as const },
+    { icon: Trophy, label: "item.leaderboard" as DictKey, to: "/app/leaderboard" as const },
   ]},
-  { section: "Account", items: [
-    { icon: User, label: "Profile", to: "/app/profile" as const },
-    { icon: Settings, label: "Settings", to: "/app/settings" as const },
+  { section: "sec.account" as DictKey, items: [
+    { icon: User, label: "item.profile" as DictKey, to: "/app/profile" as const },
+    { icon: Settings, label: "item.settings" as DictKey, to: "/app/settings" as const },
   ]},
 ];
 
