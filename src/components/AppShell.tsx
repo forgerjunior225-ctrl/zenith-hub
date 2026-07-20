@@ -39,6 +39,7 @@ const nav = [
 ];
 
 export function AppShell({ children }: { children?: ReactNode }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const location = useLocation();
@@ -75,14 +76,14 @@ export function AppShell({ children }: { children?: ReactNode }) {
 
         <div className="mt-5 flex items-center gap-2 rounded-xl border border-border bg-surface/60 px-3 py-2 text-xs text-muted-foreground">
           <Search className="h-3.5 w-3.5" />
-          <span className="flex-1">Quick search</span>
+          <span className="flex-1">{t("top.quickSearch")}</span>
           <kbd className="rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px]">⌘K</kbd>
         </div>
 
         <nav className="mt-6 space-y-6 overflow-y-auto pb-8" style={{ maxHeight: "calc(100vh - 180px)" }}>
           {nav.map((sec) => (
             <div key={sec.section}>
-              <div className="mb-2 px-3 text-[10px] uppercase tracking-widest text-muted-foreground">{sec.section}</div>
+              <div className="mb-2 px-3 text-[10px] uppercase tracking-widest text-muted-foreground">{t(sec.section)}</div>
               {sec.items.map((item) => {
                 const active = location.pathname === item.to;
                 return (
@@ -92,7 +93,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
                   >
                     {active && <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r-full bg-primary" />}
                     <item.icon className={`h-4 w-4 ${active ? "text-primary" : ""}`} />
-                    {item.label}
+                    {t(item.label)}
                   </Link>
                 );
               })}
@@ -105,7 +106,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
             <div className="grid h-9 w-9 place-items-center rounded-full text-sm font-semibold text-white" style={{ background: "var(--gradient-aurora)" }}>A</div>
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-medium">Alex Rivera</div>
-              <div className="truncate text-[11px] text-muted-foreground">Pro plan</div>
+              <div className="truncate text-[11px] text-muted-foreground">{t("top.pro")}</div>
             </div>
             <Settings className="h-4 w-4 text-muted-foreground" />
           </div>
@@ -121,13 +122,14 @@ export function AppShell({ children }: { children?: ReactNode }) {
           </button>
           <div className="flex flex-1 items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-2 text-sm text-muted-foreground">
             <Search className="h-4 w-4" />
-            <span className="hidden md:inline">Search everything...</span>
-            <span className="md:hidden">Search</span>
+            <span className="hidden md:inline">{t("top.searchAll")}</span>
+            <span className="md:hidden">{t("top.search")}</span>
             <div className="ml-auto flex items-center gap-1">
               <kbd className="hidden rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px] md:inline-flex"><CmdIcon className="h-2.5 w-2.5" /></kbd>
               <kbd className="hidden rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px] md:inline">K</kbd>
             </div>
           </div>
+          <LanguageSwitcher />
           <ThemeToggle />
           <button className="relative rounded-full border border-border bg-surface/60 p-2.5">
             <Bell className="h-4 w-4" />
