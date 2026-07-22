@@ -6,6 +6,10 @@ import {
   Flame, Clock, Target, Trophy, TrendingUp, Sun, CloudRain, BookOpen,
   Bot, Sparkles, Plus, ChevronRight, Calendar, Zap,
 } from "lucide-react";
+import dashboardHero from "../assets/dashboard-hero.jpg";
+import mathImg from "../assets/course-math.jpg";
+import sciImg from "../assets/course-science.jpg";
+import humImg from "../assets/course-humanities.jpg";
 
 export const Route = createFileRoute("/app/dashboard")({
   head: () => ({ meta: [{ title: "Dashboard — StudentHub" }, { name: "description", content: "Your daily study command center." }] }),
