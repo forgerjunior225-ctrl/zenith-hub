@@ -3,6 +3,11 @@ import { PageHeader } from "../components/AppShell";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight, Shuffle, RotateCcw } from "lucide-react";
+import flashHero from "../assets/flashcards-hero.jpg";
+import mathImg from "../assets/course-math.jpg";
+import sciImg from "../assets/course-science.jpg";
+import langImg from "../assets/course-language.jpg";
+import csImg from "../assets/course-cs.jpg";
 
 export const Route = createFileRoute("/app/flashcards")({
   head: () => ({ meta: [{ title: "Flashcards — StudentHub" }] }),
@@ -18,10 +23,10 @@ const cards = [
 ];
 
 const decks = [
-  { n: "Calculus I", c: 84, m: 72, g: "var(--gradient-cool)" },
-  { n: "Organic Chem", c: 156, m: 45, g: "var(--gradient-warm)" },
-  { n: "French verbs", c: 240, m: 88, g: "var(--gradient-aurora)" },
-  { n: "Data structures", c: 62, m: 94, g: "linear-gradient(135deg,#22C55E,#06B6D4)" },
+  { n: "Calculus I", c: 84, m: 72, g: "linear-gradient(135deg,#06B6D4,#6366F1)", img: mathImg },
+  { n: "Organic Chem", c: 156, m: 45, g: "linear-gradient(135deg,#EC4899,#F59E0B)", img: sciImg },
+  { n: "French verbs", c: 240, m: 88, g: "var(--gradient-aurora)", img: langImg },
+  { n: "Data structures", c: 62, m: 94, g: "linear-gradient(135deg,#22C55E,#06B6D4)", img: csImg },
 ];
 
 function Flashcards() {
@@ -34,14 +39,26 @@ function Flashcards() {
     <>
       <PageHeader eyebrow="Spaced repetition" title="Flashcards" description="Remember more, review less. Auto-generated from your notes." />
 
+      <div className="relative mb-8 h-40 overflow-hidden rounded-3xl md:h-56">
+        <img src={flashHero} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/40 to-transparent" />
+        <div className="relative flex h-full flex-col justify-end p-6">
+          <div className="text-xs uppercase tracking-widest text-white/70">Deck library</div>
+          <div className="text-2xl font-black text-white md:text-3xl">Master anything, one card at a time.</div>
+        </div>
+      </div>
+
       <div className="mb-8 grid gap-4 md:grid-cols-4">
         {decks.map((d) => (
-          <div key={d.n} className="rounded-3xl border border-border bg-surface/40 p-5 card-hover">
-            <div className="mb-3 h-20 rounded-2xl" style={{ background: d.g }}/>
+          <motion.div whileHover={{ y: -4 }} key={d.n} className="group overflow-hidden rounded-3xl border border-border bg-surface/40 p-5 card-hover">
+            <div className="relative mb-3 h-24 overflow-hidden rounded-2xl">
+              <img src={d.img} alt={d.n} loading="lazy" className="h-full w-full object-cover transition group-hover:scale-110" />
+              <div className="absolute inset-0" style={{ background: d.g, mixBlendMode: "multiply", opacity: 0.4 }} />
+            </div>
             <div className="text-sm font-semibold">{d.n}</div>
             <div className="mt-1 text-xs text-muted-foreground">{d.c} cards · {d.m}% mastery</div>
             <div className="mt-2 h-1 rounded-full bg-white/5"><div className="h-full rounded-full" style={{ width: `${d.m}%`, background: d.g }}/></div>
-          </div>
+          </motion.div>
         ))}
       </div>
 

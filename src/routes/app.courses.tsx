@@ -2,6 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "../components/AppShell";
 import { useState, useMemo } from "react";
 import { Search, Filter, Star, Clock, Users, Play } from "lucide-react";
+import mathImg from "../assets/course-math.jpg";
+import sciImg from "../assets/course-science.jpg";
+import humImg from "../assets/course-humanities.jpg";
+import csImg from "../assets/course-cs.jpg";
+import langImg from "../assets/course-language.jpg";
+import bizImg from "../assets/course-business.jpg";
+
+const CAT_IMG: Record<string, string> = {
+  Math: mathImg, Science: sciImg, Humanities: humImg, CS: csImg, Language: langImg, Business: bizImg,
+};
 
 export const Route = createFileRoute("/app/courses")({
   head: () => ({ meta: [{ title: "Courses — StudentHub" }] }),
@@ -68,8 +78,9 @@ function Courses() {
         {list.map((c) => (
           <Link key={c.id} to="/app/courses/$id" params={{ id: c.id }}
             className="group overflow-hidden rounded-3xl border border-border bg-surface/40 card-hover">
-            <div className="relative h-40 overflow-hidden" style={{ background: c.g }}>
-              <div className="absolute inset-0 bg-mesh opacity-30" />
+            <div className="relative h-44 overflow-hidden">
+              <img src={CAT_IMG[c.cat]} alt={c.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+              <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.55)), ${c.g}`, mixBlendMode: "multiply", opacity: 0.55 }} />
               <div className="absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100">
                 <div className="grid h-14 w-14 place-items-center rounded-full bg-white/20 backdrop-blur-xl">
                   <Play className="h-5 w-5 fill-white text-white" />
