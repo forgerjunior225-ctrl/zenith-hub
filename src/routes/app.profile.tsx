@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "../components/AppShell";
 import { Award, Flame, Star, Zap, MapPin, Link as LinkIcon, Calendar } from "lucide-react";
+import cover from "../assets/profile-cover.jpg";
+import avatar from "../assets/profile-avatar.jpg";
 
 export const Route = createFileRoute("/app/profile")({
   head: () => ({ meta: [{ title: "Profile — StudentHub" }] }),
@@ -19,14 +21,15 @@ function Profile() {
     <>
       <PageHeader eyebrow="Your journey" title="Profile" />
 
-      <div className="relative mb-8 h-40 overflow-hidden rounded-3xl" style={{ background: "var(--gradient-aurora)" }}>
-        <div className="absolute inset-0 bg-mesh opacity-40"/>
+      <div className="relative mb-8 h-48 overflow-hidden rounded-3xl md:h-56">
+        <img src={cover} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent"/>
       </div>
 
       <div className="-mt-20 mb-8 px-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 sm:flex sm:flex-wrap sm:justify-between">
           <div className="flex min-w-0 items-end gap-4">
-            <div className="grid h-32 w-32 shrink-0 place-items-center rounded-3xl border-4 border-background text-4xl font-black text-white shadow-[var(--shadow-elegant)]" style={{ background: "var(--gradient-aurora)" }}>A</div>
+            <img src={avatar} alt="Alex" className="h-32 w-32 shrink-0 rounded-3xl border-4 border-background object-cover shadow-[var(--shadow-elegant)]" />
             <div className="min-w-0 pb-2">
               <h1 className="truncate text-3xl font-black tracking-tighter">Alex Rivera</h1>
               <div className="mt-1 text-sm text-muted-foreground">@alex.rivera · Pre-med, Stanford '27</div>

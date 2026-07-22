@@ -38,6 +38,16 @@ function Dashboard() {
       />
 
       {/* Stat cards */}
+      <div className="relative mb-6 h-40 overflow-hidden rounded-3xl md:h-56">
+        <img src={dashboardHero} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/40 to-transparent" />
+        <div className="relative flex h-full flex-col justify-end p-6">
+          <div className="text-xs uppercase tracking-widest text-white/70">Welcome back</div>
+          <div className="text-2xl font-black text-white md:text-3xl">Every hour you focus, your future thanks you.</div>
+        </div>
+      </div>
+
+      {/* Stat cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {[
           { icon: Flame, label: "Streak", value: "12 days", trend: "+2", accent: "var(--gradient-warm)" },
