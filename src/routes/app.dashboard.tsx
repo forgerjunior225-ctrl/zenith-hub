@@ -250,16 +250,17 @@ function Dashboard() {
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            { t: "Linear Algebra", tc: "Prof. Chen", p: 68, g: "var(--gradient-cool)" },
-            { t: "Organic Chemistry", tc: "Dr. Patel", p: 45, g: "var(--gradient-warm)" },
-            { t: "World History 1900s", tc: "Prof. Nkomo", p: 82, g: "var(--gradient-aurora)" },
+            { t: "Linear Algebra", tc: "Prof. Chen", p: 68, g: "linear-gradient(135deg,#06B6D4,#6366F1)", img: mathImg },
+            { t: "Organic Chemistry", tc: "Dr. Patel", p: 45, g: "linear-gradient(135deg,#EC4899,#F59E0B)", img: sciImg },
+            { t: "World History 1900s", tc: "Prof. Nkomo", p: 82, g: "var(--gradient-aurora)", img: humImg },
           ].map((c, i) => (
             <motion.div key={c.t} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
               className="group overflow-hidden rounded-3xl border border-border bg-surface/40 card-hover">
-              <div className="relative h-32 overflow-hidden" style={{ background: c.g }}>
-                <div className="absolute inset-0 bg-mesh opacity-30" />
-                <BookOpen className="absolute right-4 top-4 h-6 w-6 text-white/60" />
-                <div className="absolute bottom-3 left-4 rounded-full bg-black/40 px-2 py-0.5 text-[10px] text-white backdrop-blur-md">Ch. {i+4} of 12</div>
+              <div className="relative h-32 overflow-hidden">
+                <img src={c.img} alt={c.t} loading="lazy" className="h-full w-full object-cover transition group-hover:scale-110" />
+                <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.55)), ${c.g}`, mixBlendMode: "multiply", opacity: 0.55 }} />
+                <BookOpen className="absolute right-4 top-4 h-6 w-6 text-white/80" />
+                <div className="absolute bottom-3 left-4 rounded-full bg-black/50 px-2 py-0.5 text-[10px] text-white backdrop-blur-md">Ch. {i+4} of 12</div>
               </div>
               <div className="p-5">
                 <div className="text-sm font-semibold">{c.t}</div>
