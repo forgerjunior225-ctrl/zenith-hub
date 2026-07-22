@@ -8,6 +8,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { PaletteSwitcher } from "./PaletteSwitcher";
 import { useI18n, dict } from "../lib/i18n";
 
 type DictKey = keyof typeof dict;
@@ -129,6 +130,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
               <kbd className="hidden rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px] md:inline">K</kbd>
             </div>
           </div>
+          <PaletteSwitcher />
           <LanguageSwitcher />
           <ThemeToggle />
           <button className="relative rounded-full border border-border bg-surface/60 p-2.5">
