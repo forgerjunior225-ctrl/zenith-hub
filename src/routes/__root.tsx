@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CommandPalette } from "../components/CommandPalette";
 import { I18nProvider } from "../lib/i18n";
+import { PaletteProvider } from "../lib/palette";
 
 function NotFoundComponent() {
   return (
@@ -110,7 +111,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme')||'dark';var c=document.documentElement.classList;c.remove('dark','light');c.add(t);}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('theme')||'dark';var c=document.documentElement.classList;c.remove('dark','light');c.add(t);var p=localStorage.getItem('palette')||'default';['default','ocean','mint','sky','lavender'].forEach(function(x){c.remove('palette-'+x)});c.add('palette-'+p);}catch(e){}})();`,
           }}
         />
         <HeadContent />
@@ -128,9 +129,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
-        <Outlet />
-        <CommandPalette />
-        <Toaster theme="dark" position="top-right" richColors />
+        <PaletteProvider>
+          <Outlet />
+          <CommandPalette />
+          <Toaster theme="dark" position="top-right" richColors />
+        </PaletteProvider>
       </I18nProvider>
     </QueryClientProvider>
   );

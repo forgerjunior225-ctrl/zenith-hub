@@ -8,6 +8,7 @@ import {
 import { Blobs } from "../components/Blobs";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { PaletteSwitcher } from "../components/PaletteSwitcher";
 import { useI18n } from "../lib/i18n";
 import featCourses from "../assets/feat-courses.jpg";
 import featAi from "../assets/feat-ai.jpg";
@@ -119,6 +120,7 @@ function Landing() {
             ))}
           </div>
           <div className="flex items-center gap-2">
+            <PaletteSwitcher />
             <LanguageSwitcher />
             <ThemeToggle />
             <Link to="/pricing" className="hidden rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground md:inline-block">{t("nav.pricing")}</Link>
