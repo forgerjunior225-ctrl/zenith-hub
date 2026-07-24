@@ -9,15 +9,16 @@ export const Route = createFileRoute("/app/courses/$id")({
 
 type Chapter = { t: string; d: string; done: boolean; active?: boolean; video: string; poster?: string };
 
+// YouTube video IDs for each chapter (Linear Algebra — 3Blue1Brown "Essence of Linear Algebra" series)
 const SAMPLE_VIDEOS = [
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+  "fNk_zzaMoSs", // Vectors
+  "k7RM-ot2NWY", // Linear combinations
+  "kYB8IZa5AuE", // Linear transformations
+  "Ip3X9LOh2dk", // Determinants
+  "PFDu9oVAE-g", // Eigenvalues & eigenvectors
+  "TgKwz5Ikpc8", // Abstract vector spaces
+  "rHLEWRxRGiM", // Matrix multiplication
+  "uQhTuRlWMxw", // Cross products / final
 ];
 
 function CourseDetail() {
@@ -123,11 +124,12 @@ function CourseDetail() {
               </div>
               <button onClick={() => setPlaying(null)} className="rounded-full border border-white/20 bg-white/5 p-2 text-white hover:bg-white/10"><X className="h-4 w-4" /></button>
             </div>
-            <video
+            <iframe
               key={playing.video}
-              src={playing.video}
-              controls
-              autoPlay
+              src={`https://www.youtube.com/embed/${playing.video}?autoplay=1&rel=0`}
+              title={playing.t}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
               className="aspect-video w-full bg-black"
             />
             <div className="flex items-center justify-between border-t border-white/10 bg-black/60 px-5 py-3 text-xs text-white/70">
