@@ -9,15 +9,16 @@ export const Route = createFileRoute("/app/courses/$id")({
 
 type Chapter = { t: string; d: string; done: boolean; active?: boolean; video: string; poster?: string };
 
+// YouTube video IDs for each chapter (Linear Algebra — 3Blue1Brown "Essence of Linear Algebra" series)
 const SAMPLE_VIDEOS = [
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+  "fNk_zzaMoSs", // Vectors
+  "k7RM-ot2NWY", // Linear combinations
+  "kYB8IZa5AuE", // Linear transformations
+  "Ip3X9LOh2dk", // Determinants
+  "PFDu9oVAE-g", // Eigenvalues & eigenvectors
+  "TgKwz5Ikpc8", // Abstract vector spaces
+  "rHLEWRxRGiM", // Matrix multiplication
+  "uQhTuRlWMxw", // Cross products / final
 ];
 
 function CourseDetail() {
