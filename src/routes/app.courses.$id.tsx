@@ -124,11 +124,12 @@ function CourseDetail() {
               </div>
               <button onClick={() => setPlaying(null)} className="rounded-full border border-white/20 bg-white/5 p-2 text-white hover:bg-white/10"><X className="h-4 w-4" /></button>
             </div>
-            <video
+            <iframe
               key={playing.video}
-              src={playing.video}
-              controls
-              autoPlay
+              src={`https://www.youtube.com/embed/${playing.video}?autoplay=1&rel=0`}
+              title={playing.t}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
               className="aspect-video w-full bg-black"
             />
             <div className="flex items-center justify-between border-t border-white/10 bg-black/60 px-5 py-3 text-xs text-white/70">
